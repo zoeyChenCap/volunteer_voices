@@ -13,7 +13,6 @@ export default function FeedbackPage() {
         <div className="notice-section">
           <div className="notice-card">
             <div className="notice-text">
-              <p>由于本网站在试运行期间，暂不开放用户直接留言功能。</p>
               <p className="email-address">
                 如您有任何建议，可以发送邮件至：
                 <a href="mailto:onmyway2025@tutamail.com">onmyway2025@tutamail.com</a>
@@ -39,6 +38,11 @@ export default function FeedbackPage() {
               <div className="type-icon">👎</div>
               <h3>不推荐店铺</h3>
               <p>遇到问题店铺，希望提醒其他志愿者注意</p>
+            </div>
+            <div className="feedback-type-card">
+              <div className="type-icon">🤝</div>
+              <h3>合作与投稿</h3>
+              <p>有意参与本站建设或分享打工换宿经验</p>
             </div>
           </div>
         </div>
@@ -80,7 +84,7 @@ export default function FeedbackPage() {
                 </li>
                 <li>
                   <strong>照片和截图</strong>
-                  <p>如果您有相关的照片和截图，可在反馈时以附件形式一并发送，便于佐证和审核</p>
+                  <p>如果您有相关的照片和截图，可在邮件反馈时以附件形式一并发送，便于佐证和审核</p>
                 </li>
                 <li>
                   <strong>隐私说明</strong>

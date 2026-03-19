@@ -419,8 +419,62 @@ ul, ol { padding-left: 0; list-style: none; }
 
 @media (max-width: 768px) {
   .search-grid      { grid-template-columns: 1fr; }
-  .list-header, .list-row { grid-template-columns: 1fr; }
-  .header-item, .list-item { padding: 10px; border-bottom: 1px solid #f1f3f4; }
+
+  /* Businesses list: mobile card layout (keep desktop unchanged) */
+  .list-header { display: none; }
+
+  .list-row {
+    grid-template-columns: 1fr;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+
+  .list-item {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f3f4;
+    align-items: flex-start;
+  }
+  .list-item:last-child { border-bottom: none; }
+
+  /* Only keep: name, recommend, actions */
+  .list-item.location,
+  .list-item.type,
+  .list-item.rating {
+    display: none;
+  }
+
+  .list-item.name {
+    padding-top: 14px;
+    padding-bottom: 10px;
+  }
+  .list-item.name .business-name-link {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    display: inline-block;
+  }
+
+  .list-item.recommend {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .recommend-stats { gap: 16px; }
+
+  .list-item.actions {
+    padding-top: 10px;
+    padding-bottom: 14px;
+    justify-content: flex-end;
+  }
+  .list-item.actions .btn-detail {
+    width: 100%;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
   .pagination-btn   { width: 36px; height: 36px; font-size: 13px; }
   .pagination       { gap: 6px; }
 }

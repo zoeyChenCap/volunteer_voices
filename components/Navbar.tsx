@@ -97,7 +97,7 @@ export default function Navbar() {
       <div className="nav-container">
         <div className="nav-brand">
           <Link href="/" className="nav-logo">
-            <Image src="/volunteer_voice_logo.png" alt="Logo" width={32} height={32} className="nav-logo-img" />
+            <Image src="/volunteer_voice_logo.svg" alt="Logo" width={32} height={32} className="nav-logo-img" />
             <span className="nav-logo-text">Volunteer Voices</span>
           </Link>
         </div>
