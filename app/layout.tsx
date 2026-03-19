@@ -11,10 +11,10 @@ const font = Noto_Sans_SC({
 
 export const metadata: Metadata = {
   title: {
-    default: "义工之声 | 义工换宿评价平台",
+    default: "义工之声 | 打工换宿评价平台",
     template: "%s | 义工之声",
   },
-  description: "义工之声 — 来自真实义工的换宿体验分享平台，帮助你找到靠谱的义工机会。",
+  description: "义工之声 — 来自真实义工的换宿体验分享平台，帮助你找到靠谱的打工换宿机会。",
 };
 
 export default function RootLayout({
