@@ -83,6 +83,8 @@ This project is actively maintained and focused on improving data quality, moder
 
 线上域名为 `volunteervoices.me`，有效期一年至 **2027-03-21**，到期请记得在 **阿里云** 续费。
 
+---
+
 ## 🤝 Contribution｜贡献方式
 
 Issues and pull requests are welcome.  
@@ -90,9 +92,3 @@ Issues and pull requests are welcome.
 
 If you have real volunteer-work exchange experiences to share, you are also welcome to contribute feedback through the platform.  
 如果你有真实义工换宿经历，也欢迎直接通过平台提交反馈。
-
----
-
-## 📄 License｜许可证
-
-MIT

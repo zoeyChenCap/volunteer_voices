@@ -17,7 +17,7 @@ export default function Navbar() {
   const isHome = pathname === '/'
   const navMenuRef = useRef<HTMLDivElement>(null)
   const [user, setUser] = useState<UserInfo | null>(null)
-
+ 
   useEffect(() => {
     const supabase = createClient()
 
