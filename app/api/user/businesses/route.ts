@@ -1,4 +1,5 @@
 import { createRouteClient } from '@/lib/supabase/route'
+import { ensurePublicUser } from '@/lib/auth/ensurePublicUser'
 import { NextRequest, NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
@@ -23,7 +24,25 @@ export async function POST(req: NextRequest) {
       .eq('email', authEmail)
       .single()
 
-    if (publicUserError || !publicUser) {
+    let userId = publicUser?.id ?? null
+    if (!userId) {
+      const ensured = await ensurePublicUser({
+        email: authEmail,
+        name: (session?.user?.user_metadata as Record<string, unknown> | null)?.name as string | undefined,
+      })
+      if (!ensured.ok) {
+        return NextResponse.json({ error: ensured.error }, { status: 500 })
+      }
+
+      const { data: publicUser2 } = await supabase
+        .from('users')
+        .select('id')
+        .eq('email', authEmail)
+        .maybeSingle()
+      userId = publicUser2?.id ?? null
+    }
+
+    if (!userId) {
       console.error('Public user lookup error:', publicUserError)
       return NextResponse.json(
         {
@@ -112,7 +131,7 @@ export async function POST(req: NextRequest) {
       .from('comments')
       .insert({
         business_id: newBusiness.id,
-        user_id: publicUser.id,
+        user_id: userId,
         is_admin_submission: false,
         grade: grade ?? null,
         recommend,

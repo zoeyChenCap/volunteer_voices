@@ -1,4 +1,5 @@
 import { createRouteClient } from '@/lib/supabase/route'
+import { ensurePublicUser } from '@/lib/auth/ensurePublicUser'
 import { NextResponse } from 'next/server'
 
 function getShanghaiStartOfTodayISO(now = new Date()) {
@@ -33,18 +34,38 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: '详细评价至少需要 15 个字，请写得具体一些' }, { status: 400 })
   }
 
-  // Find user in public.users by email
+  // Find user in public.users by email (auto-provision if missing)
+  let userId: number | null = null
+
   const { data: publicUser } = await supabase
     .from('users')
     .select('id')
     .eq('email', user.email)
-    .single()
+    .maybeSingle()
 
-  if (!publicUser) {
-    return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
+  userId = publicUser?.id ?? null
+
+  if (!userId) {
+    const ensured = await ensurePublicUser({
+      email: user.email,
+      name: (user.user_metadata as Record<string, unknown> | null)?.name as string | undefined,
+    })
+    if (!ensured.ok) {
+      return NextResponse.json({ error: ensured.error }, { status: 500 })
+    }
+
+    const { data: publicUser2 } = await supabase
+      .from('users')
+      .select('id')
+      .eq('email', user.email)
+      .maybeSingle()
+
+    userId = publicUser2?.id ?? null
   }
 
-  const userId = publicUser.id
+  if (!userId) {
+    return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
+  }
 
   // 限制 1：同一用户一天内对同一店铺只允许一条评论
   const todayISO = getShanghaiStartOfTodayISO()

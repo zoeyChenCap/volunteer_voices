@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+import { ensurePublicUser } from '@/lib/auth/ensurePublicUser'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(req: NextRequest) {
@@ -19,13 +20,11 @@ export async function POST(req: NextRequest) {
   const emailTrimmed = email.trim()
   const nameTrimmed = name.trim()
 
-  const existingQuery = (admin ?? supabase)
+  const { data: existing } = await (admin ?? supabase)
     .from('users')
     .select('id')
     .eq('email', emailTrimmed)
     .maybeSingle()
-
-  const { data: existing } = await existingQuery
 
   if (existing) {
     return NextResponse.json({ error: '该邮箱已被注册' }, { status: 409 })
@@ -42,27 +41,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: authError.message }, { status: 400 })
   }
 
-  // Create record in public.users
-  if (!admin) {
-    return NextResponse.json(
-      { error: '服务器未配置 SUPABASE_SERVICE_ROLE_KEY，无法完成注册' },
-      { status: 500 },
-    )
-  }
-
-  const { error: dbError } = await admin.from('users').insert({
-    name: nameTrimmed,
-    email: emailTrimmed,
-    admin: false,
-  })
-
-  if (dbError) {
-    // Rollback: delete auth user if db insert fails
-    const userId = authData.user?.id
-    if (userId) {
-      await admin.auth.admin.deleteUser(userId)
+  // Ensure record exists in public.users (used by comments/business flows)
+  const ensured = await ensurePublicUser({ email: emailTrimmed, name: nameTrimmed })
+  if (!ensured.ok) {
+    // Rollback: delete auth user if we can't create public profile
+    if (admin && authData.user?.id) {
+      await admin.auth.admin.deleteUser(authData.user.id)
     }
-    return NextResponse.json({ error: dbError.message }, { status: 500 })
+    return NextResponse.json({ error: ensured.error }, { status: 500 })
   }
 
   return NextResponse.json({ success: true })

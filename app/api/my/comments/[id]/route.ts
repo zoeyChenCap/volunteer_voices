@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { ensurePublicUser } from '@/lib/auth/ensurePublicUser'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -17,18 +18,35 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     return NextResponse.json({ error: '详细评价至少需要 15 个字，请写得具体一些' }, { status: 400 })
   }
 
-  // Find current user id
+  // Find current user id (auto-provision if missing)
+  let userId: number | null = null
   const { data: publicUser } = await supabase
     .from('users')
     .select('id')
     .eq('email', session.user.email)
-    .single()
+    .maybeSingle()
 
-  if (!publicUser) {
-    return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
+  userId = publicUser?.id ?? null
+
+  if (!userId && session.user.email) {
+    const ensured = await ensurePublicUser({
+      email: session.user.email,
+      name: (session.user.user_metadata as Record<string, unknown> | null)?.name as string | undefined,
+    })
+    if (!ensured.ok) {
+      return NextResponse.json({ error: ensured.error }, { status: 500 })
+    }
+    const { data: publicUser2 } = await supabase
+      .from('users')
+      .select('id')
+      .eq('email', session.user.email)
+      .maybeSingle()
+    userId = publicUser2?.id ?? null
   }
 
-  const userId = publicUser.id
+  if (!userId) {
+    return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
+  }
 
   // Only allow editing own non-admin comments
   const { data: existing } = await supabase
@@ -67,13 +85,29 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     .from('users')
     .select('id')
     .eq('email', session.user.email)
-    .single()
+    .maybeSingle()
 
-  if (!publicUser) {
-    return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
+  let userId: number | null = publicUser?.id ?? null
+
+  if (!userId && session.user.email) {
+    const ensured = await ensurePublicUser({
+      email: session.user.email,
+      name: (session.user.user_metadata as Record<string, unknown> | null)?.name as string | undefined,
+    })
+    if (!ensured.ok) {
+      return NextResponse.json({ error: ensured.error }, { status: 500 })
+    }
+    const { data: publicUser2 } = await supabase
+      .from('users')
+      .select('id')
+      .eq('email', session.user.email)
+      .maybeSingle()
+    userId = publicUser2?.id ?? null
   }
 
-  const userId = publicUser.id
+  if (!userId) {
+    return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
+  }
 
   const { data: existing } = await supabase
     .from('comments')
