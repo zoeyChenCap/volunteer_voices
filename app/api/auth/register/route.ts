@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(req: NextRequest) {
@@ -12,13 +13,19 @@ export async function POST(req: NextRequest) {
   }
 
   const supabase = await createClient()
+  const admin = createAdminClient()
 
   // Check if email already exists in public.users
-  const { data: existing } = await supabase
+  const emailTrimmed = email.trim()
+  const nameTrimmed = name.trim()
+
+  const existingQuery = (admin ?? supabase)
     .from('users')
     .select('id')
-    .eq('email', email.trim())
-    .single()
+    .eq('email', emailTrimmed)
+    .maybeSingle()
+
+  const { data: existing } = await existingQuery
 
   if (existing) {
     return NextResponse.json({ error: '该邮箱已被注册' }, { status: 409 })
@@ -26,9 +33,9 @@ export async function POST(req: NextRequest) {
 
   // Create Supabase Auth account
   const { data: authData, error: authError } = await supabase.auth.signUp({
-    email: email.trim(),
+    email: emailTrimmed,
     password,
-    options: { data: { name: name.trim() } },
+    options: { data: { name: nameTrimmed } },
   })
 
   if (authError) {
@@ -36,16 +43,26 @@ export async function POST(req: NextRequest) {
   }
 
   // Create record in public.users
-  const { error: dbError } = await supabase.from('users').insert({
-    name: name.trim(),
-    email: email.trim(),
+  if (!admin) {
+    return NextResponse.json(
+      { error: '服务器未配置 SUPABASE_SERVICE_ROLE_KEY，无法完成注册' },
+      { status: 500 },
+    )
+  }
+
+  const { error: dbError } = await admin.from('users').insert({
+    name: nameTrimmed,
+    email: emailTrimmed,
     admin: false,
   })
 
   if (dbError) {
     // Rollback: delete auth user if db insert fails
-    await supabase.auth.admin.deleteUser(authData.user!.id)
-    return NextResponse.json({ error: '注册失败，请重试' }, { status: 500 })
+    const userId = authData.user?.id
+    if (userId) {
+      await admin.auth.admin.deleteUser(userId)
+    }
+    return NextResponse.json({ error: dbError.message }, { status: 500 })
   }
 
   return NextResponse.json({ success: true })

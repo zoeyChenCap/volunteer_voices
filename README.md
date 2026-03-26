@@ -64,6 +64,7 @@ Create `.env.local` and configure your Supabase keys:
 env
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=... # server-only, used for admin ops (e.g. user registration)
 
 
 ---
