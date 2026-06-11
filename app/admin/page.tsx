@@ -5,6 +5,16 @@ import { zhCN } from 'date-fns/locale'
 
 export const metadata = { title: '管理后台 — 仪表盘' }
 
+/**
+ * Admin dashboard.
+ *
+ * Data:
+ * - Loads aggregate counts (businesses/comments/users/types).
+ * - Shows latest created business/comment/user as a quick activity snapshot.
+ *
+ * Access:
+ * - Protected by `middleware.ts` (requires session + `public.users.admin = true`).
+ */
 function timeAgo(dateStr: string) {
   return formatDistanceToNow(new Date(dateStr), { addSuffix: true, locale: zhCN })
 }

@@ -3,7 +3,19 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import PasswordField from '@/components/PasswordField'
 
+/**
+ * Register page (client).
+ *
+ * Flow:
+ * - Collects name/email/password and calls `POST /api/auth/register`.
+ * - On success, shows a short success state then navigates to `/login`.
+ *
+ * Notes:
+ * - Server-side registration logic lives in `app/api/auth/register/route.ts`.
+ * - If you later enable email confirmation, this page is the place to explain “check your inbox”.
+ */
 export default function RegisterPage() {
   const router = useRouter()
   const [name, setName] = useState('')
@@ -91,29 +103,23 @@ export default function RegisterPage() {
               />
             </div>
 
-            <div className="form-group">
-              <label className="form-label">密码 *</label>
-              <input
-                type="password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                className="login-input"
-                placeholder="至少6位"
-                required
-              />
-            </div>
+            <PasswordField
+              label="密码 *"
+              value={password}
+              onChange={setPassword}
+              placeholder="至少6位"
+              required
+              autoComplete="new-password"
+            />
 
-            <div className="form-group">
-              <label className="form-label">确认密码 *</label>
-              <input
-                type="password"
-                value={confirm}
-                onChange={e => setConfirm(e.target.value)}
-                className="login-input"
-                placeholder="再次输入密码"
-                required
-              />
-            </div>
+            <PasswordField
+              label="确认密码 *"
+              value={confirm}
+              onChange={setConfirm}
+              placeholder="再次输入密码"
+              required
+              autoComplete="new-password"
+            />
 
             <button type="submit" disabled={loading} className="btn-login">
               {loading ? '注册中…' : '创建账号'}

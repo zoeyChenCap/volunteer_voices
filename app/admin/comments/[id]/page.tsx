@@ -5,6 +5,16 @@ import DeleteButton from '@/components/admin/DeleteButton'
 
 export const metadata = { title: '评论详情 — 管理后台' }
 
+/**
+ * Admin comment detail page.
+ *
+ * Data:
+ * - Loads one comment with joined user and business context for review/auditing.
+ *
+ * Actions:
+ * - Navigate to edit page.
+ * - Delete comment via admin API.
+ */
 function GradeDisplay({ grade }: { grade: number | null }) {
   if (!grade) return <span className="admin-grade-badge admin-grade-none">未评分</span>
   const filled = '★'.repeat(grade)

@@ -3,6 +3,17 @@ import { Noto_Sans_SC } from "next/font/google";
 import "./globals.css";
 import LayoutShell from "@/components/LayoutShell";
 
+/**
+ * App root layout (App Router).
+ *
+ * Responsibilities:
+ * - Loads global CSS and site-wide font.
+ * - Defines default metadata used across the site.
+ * - Wraps all pages with `LayoutShell` (global header/footer, etc.).
+ *
+ * Note:
+ * - Keep this file server-only. If a client component is needed, wrap it inside `LayoutShell`.
+ */
 const font = Noto_Sans_SC({
   weight: ['400', '500', '700'],
   subsets: ['latin'],

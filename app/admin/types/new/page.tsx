@@ -4,6 +4,15 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 
+/**
+ * Admin: create a new business type (client).
+ *
+ * API:
+ * - Calls `POST /api/admin/types`.
+ *
+ * UX:
+ * - Provides a quick-pick list of common type names for convenience.
+ */
 const EXAMPLE_TYPES = ['餐饮', '住宿', '娱乐', '购物', '服务', '教育', '医疗', '交通', '旅游', '其他']
 
 export default function NewTypePage() {

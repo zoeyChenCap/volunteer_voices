@@ -4,6 +4,17 @@ import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 
+/**
+ * Admin comment edit page (client).
+ *
+ * Flow:
+ * - Fetches the current comment via `GET /api/admin/comments/:id`.
+ * - Submits updates via `PUT /api/admin/comments/:id`.
+ *
+ * Notes:
+ * - We keep the page client-side for a snappy form experience.
+ * - Authorization is still enforced server-side (middleware + admin API).
+ */
 interface Comment {
   id: number
   grade: number | null

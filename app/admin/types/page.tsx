@@ -6,6 +6,14 @@ import { Suspense } from 'react'
 
 export const metadata = { title: '类型管理 — 管理后台' }
 
+/**
+ * Admin types management.
+ *
+ * Capabilities:
+ * - List types with counts of associated businesses.
+ * - Create/edit types.
+ * - Delete only when no businesses reference the type (enforced in UI).
+ */
 const PAGE_SIZE = 20
 
 async function TypesTable({ page }: { page: number }) {

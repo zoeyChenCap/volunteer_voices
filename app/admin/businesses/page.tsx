@@ -7,6 +7,17 @@ import ApproveButton from '@/components/admin/ApproveButton'
 
 export const metadata = { title: '店铺管理 — 管理后台' }
 
+/**
+ * Admin businesses list.
+ *
+ * Capabilities:
+ * - Search/filter by name/type/status, sort by created_at, paginate.
+ * - Approve pending businesses and manage existing ones (view/edit/delete).
+ *
+ * Notes:
+ * - Pending approval uses `ApproveButton` (calls admin API).
+ * - Delete cascades app-wise (UI warns: "店铺及其所有评论").
+ */
 const PAGE_SIZE = 20
 
 interface SearchParams {

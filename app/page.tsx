@@ -3,6 +3,15 @@ import { createClient } from '@/lib/supabase/server'
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 
+/**
+ * Home page.
+ *
+ * Data:
+ * - Fetches public aggregate stats (business count, comment count) from Supabase on the server.
+ *
+ * Rendering:
+ * - Marked dynamic to always show fresh totals.
+ */
 async function getStats() {
   const supabase = await createClient()
 

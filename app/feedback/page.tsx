@@ -2,6 +2,14 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = { title: '联系我们' }
 
+/**
+ * Static contact / contribution guide page.
+ *
+ * This page is intentionally static:
+ * - No auth required
+ * - No data fetching
+ * - Provides a stable email channel for suggestions, submissions, and cooperation.
+ */
 export default function FeedbackPage() {
   return (
     <div className="feedback-container">

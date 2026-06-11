@@ -7,6 +7,20 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = { title: '店铺列表' }
 
+/**
+ * Businesses list page.
+ *
+ * Data:
+ * - Reads public `types`/`provinces` for filter UI.
+ * - Fetches all matching approved businesses (including comment summary) from Supabase, then applies:
+ *   - "recommended" filtering
+ *   - sorting
+ *   - pagination
+ *   in JS.
+ *
+ * Why JS sort/paginate:
+ * - Keeps query logic simpler at current scale. If data grows, migrate to SQL-side sorting/pagination.
+ */
 const PER_PAGE = 15
 
 interface SearchParams {

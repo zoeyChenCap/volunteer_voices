@@ -4,6 +4,17 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
+/**
+ * Admin layout (client).
+ *
+ * Responsibilities:
+ * - Renders the admin top navigation (dashboard/businesses/comments/types/users).
+ * - Provides a client-side logout button for admins.
+ *
+ * Security model:
+ * - Route access is primarily enforced by `middleware.ts` on `/admin/*`.
+ * - This layout is UI-only and should not be relied on for authorization.
+ */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()

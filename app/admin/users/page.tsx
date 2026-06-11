@@ -5,6 +5,16 @@ import { Suspense } from 'react'
 
 export const metadata = { title: '用户管理 — 管理后台' }
 
+/**
+ * Admin users list.
+ *
+ * Capabilities:
+ * - Filter by admin flag and name, paginate.
+ * - Shows basic role breakdown (admin vs regular).
+ *
+ * Notes:
+ * - This table is based on `public.users` (app-domain users), not Supabase Auth user list.
+ */
 const PAGE_SIZE = 20
 
 interface SearchParams { page?: string; admin?: string; name?: string }

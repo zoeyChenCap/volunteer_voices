@@ -2,6 +2,17 @@ import { createClient } from '@/lib/supabase/server'
 import { ensurePublicUser } from '@/lib/auth/ensurePublicUser'
 import { NextRequest, NextResponse } from 'next/server'
 
+/**
+ * "My comment" mutation endpoints (edit/delete).
+ *
+ * Why this route exists:
+ * - The app stores comments in `public.comments` with a numeric `user_id` referencing `public.users`.
+ * - Supabase Auth user id is different, so we resolve the current caller to `public.users` by email.
+ *
+ * Safety rules:
+ * - Only the author can edit/delete their own comment.
+ * - Comments created by admins (`is_admin_submission`) are immutable for regular users.
+ */
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const supabase = await createClient()
   const { data: { session } } = await supabase.auth.getSession()
@@ -18,7 +29,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     return NextResponse.json({ error: '详细评价至少需要 15 个字，请写得具体一些' }, { status: 400 })
   }
 
-  // Find current user id (auto-provision if missing)
+  // Resolve the current caller to a `public.users` id (auto-provision if missing).
   let userId: number | null = null
   const { data: publicUser } = await supabase
     .from('users')
@@ -48,7 +59,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
   }
 
-  // Only allow editing own non-admin comments
+  // Only allow editing own non-admin comments (defense-in-depth on top of RLS).
   const { data: existing } = await supabase
     .from('comments')
     .select('id, user_id, is_admin_submission')
@@ -109,6 +120,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     return NextResponse.json({ error: '用户信息异常，请重新登录' }, { status: 400 })
   }
 
+  // Same ownership/immutability rules as the edit endpoint.
   const { data: existing } = await supabase
     .from('comments')
     .select('id, user_id, is_admin_submission')

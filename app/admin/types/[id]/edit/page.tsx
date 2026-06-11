@@ -4,6 +4,13 @@ import { useState, useEffect } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 
+/**
+ * Admin: edit an existing type (client).
+ *
+ * Flow:
+ * - Fetch current type via `GET /api/admin/types/:id`.
+ * - Save via `PUT /api/admin/types/:id`.
+ */
 export default function EditTypePage() {
   const router = useRouter()
   const { id } = useParams<{ id: string }>()

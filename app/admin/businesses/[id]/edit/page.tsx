@@ -5,6 +5,16 @@ import BusinessForm from '@/components/admin/BusinessForm'
 
 export const metadata = { title: '编辑店铺 — 管理后台' }
 
+/**
+ * Admin "edit business" page.
+ *
+ * Data:
+ * - Loads the target business row.
+ * - Loads reference data (`types`, `provinces`) for the edit form dropdowns.
+ *
+ * Notes:
+ * - `BusinessForm` encapsulates both create and edit flows, depending on whether `business` is passed.
+ */
 export default async function EditBusinessPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const supabase = await createClient()

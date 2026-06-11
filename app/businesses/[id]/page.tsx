@@ -5,6 +5,21 @@ import BackButton from '@/components/BackButton'
 import MyCommentActions from '@/components/MyCommentActions'
 import type { Metadata } from 'next'
 
+/**
+ * Business detail page.
+ *
+ * Data:
+ * - Loads the approved business record (name/type/location/description).
+ * - Loads all comments for this business (newest first) with reviewer display name.
+ *
+ * Auth / personalization:
+ * - Reads the current session to determine whether to show "my comment" actions on each comment.
+ * - Mapping is: Supabase Auth user (email) → `public.users.id` → `comments.user_id`.
+ *
+ * Notes:
+ * - `MyCommentActions` is responsible for calling edit/delete APIs.
+ * - `CommentForm` handles new comment submission (and should enforce the same constraints as the API).
+ */
 interface Props { params: Promise<{ id: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -2,6 +2,18 @@ import { createRouteClient } from '@/lib/supabase/route'
 import { ensurePublicUser } from '@/lib/auth/ensurePublicUser'
 import { NextResponse } from 'next/server'
 
+/**
+ * Creates a new comment/review for a business.
+ *
+ * Key constraints implemented here:
+ * - Requires a logged-in Supabase Auth user.
+ * - Maps Auth user → `public.users` row by email (auto-provisioned if missing).
+ * - Rate limits:
+ *   - At most 1 comment per business per day per user (Asia/Shanghai day boundary).
+ *   - At most 5 comments per day per user.
+ *
+ * Important: UI should mirror these rules, but this route is the source of truth.
+ */
 function getShanghaiStartOfTodayISO(now = new Date()) {
   const fmt = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai',
@@ -17,7 +29,7 @@ function getShanghaiStartOfTodayISO(now = new Date()) {
 export async function POST(req: Request) {
   const supabase = await createRouteClient()
 
-  // Must be logged in
+  // Must be logged in; we also rely on email as the stable identifier for `public.users`.
   const { data: { user } } = await supabase.auth.getUser()
   if (!user?.email) {
     return NextResponse.json({ error: '请先登录后再提交评价', needLogin: true }, { status: 401 })
@@ -34,7 +46,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: '详细评价至少需要 15 个字，请写得具体一些' }, { status: 400 })
   }
 
-  // Find user in public.users by email (auto-provision if missing)
+  // Find user in `public.users` by email (auto-provision if missing).
   let userId: number | null = null
 
   const { data: publicUser } = await supabase

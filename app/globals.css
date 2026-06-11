@@ -802,6 +802,43 @@ ul, ol { padding-left: 0; list-style: none; }
 }
 .login-input:focus { outline: none; border-color: #344E41; box-shadow: 0 0 0 3px rgba(52,78,65,0.1); }
 
+.login-password-wrap {
+  position: relative;
+  width: 100%;
+}
+.login-password-wrap .login-input {
+  padding-right: 48px;
+}
+.login-password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: #5a6c7d;
+  border-radius: 6px;
+  line-height: 0;
+}
+.login-password-toggle svg {
+  flex-shrink: 0;
+}
+.login-password-toggle:hover {
+  color: #344E41;
+  background: rgba(52, 78, 65, 0.08);
+}
+.login-password-toggle:focus-visible {
+  outline: 2px solid #344E41;
+  outline-offset: 2px;
+}
+
 .btn-login {
   width: 100%;
   padding: 14px;

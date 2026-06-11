@@ -4,6 +4,17 @@ import { notFound } from 'next/navigation'
 import DeleteButton from '@/components/admin/DeleteButton'
 import AdminBackButton from '@/components/admin/AdminBackButton'
 
+/**
+ * Admin business detail page.
+ *
+ * Data:
+ * - Shows the full business record (including type and location joins).
+ * - Lists all comments for this business with the associated author identity.
+ *
+ * Actions:
+ * - View in frontend, edit, delete business.
+ * - Add/edit/delete comments in the context of this business.
+ */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const supabase = await createClient()

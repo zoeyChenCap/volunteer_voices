@@ -4,6 +4,13 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = { title: '我要反馈' }
 
+/**
+ * "Give feedback" entry page.
+ *
+ * Data:
+ * - Fetches reference data (`types`, `provinces`) on the server, then passes to
+ *   `FeedbackPageClient` for the interactive form UX (client component).
+ */
 export default async function GiveFeedbackPage() {
   const supabase = await createClient()
   const [{ data: types }, { data: provinces }] = await Promise.all([

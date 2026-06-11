@@ -4,6 +4,16 @@ import { useState } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 
+/**
+ * Admin: add a comment to a business (client).
+ *
+ * Use cases:
+ * - Seed historical comments
+ * - Moderation / admin-submitted notes
+ *
+ * API:
+ * - Submits to `POST /api/admin/businesses/:id/comments`.
+ */
 const GRADE_OPTIONS = [
   { value: '', label: '不评分' },
   { value: '5', label: '5分 — 优秀' },

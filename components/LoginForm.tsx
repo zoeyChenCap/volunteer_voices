@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import PasswordField from '@/components/PasswordField'
 
 export default function LoginForm() {
   const router = useRouter()
@@ -49,17 +50,14 @@ export default function LoginForm() {
           />
         </div>
 
-        <div className="form-group">
-          <label className="form-label">密码</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="login-input"
-            placeholder="请输入密码"
-            required
-          />
-        </div>
+        <PasswordField
+          label="密码"
+          value={password}
+          onChange={setPassword}
+          placeholder="请输入密码"
+          required
+          autoComplete="current-password"
+        />
 
         <button type="submit" disabled={loading} className="btn-login">
           {loading ? '登录中...' : '登录'}

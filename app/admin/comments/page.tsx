@@ -6,6 +6,16 @@ import DeleteButton from '@/components/admin/DeleteButton'
 
 export const metadata = { title: '评论管理 — 管理后台' }
 
+/**
+ * Admin comments list.
+ *
+ * Capabilities:
+ * - Filter by business / recommend flag / grade.
+ * - View/edit/delete a comment.
+ *
+ * Notes:
+ * - This page also shows global recommend stats (👍 vs 👎) as a quick health check.
+ */
 const PAGE_SIZE = 20
 
 interface SearchParams {

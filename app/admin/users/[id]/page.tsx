@@ -2,6 +2,16 @@ import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+/**
+ * Admin user detail page.
+ *
+ * Data:
+ * - Loads the user from `public.users` and all comments authored by them.
+ * - Computes quick stats (avg grade, recommend vs not recommend).
+ *
+ * Notes:
+ * - This is an internal moderation/audit view; mutations (if added later) should go through admin APIs.
+ */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const supabase = await createClient()
