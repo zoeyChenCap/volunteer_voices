@@ -69,7 +69,7 @@ The application is deployed and publicly accessible:
 
 To run the project locally:
 
-```bash
+bash
 npm install
 npm run dev
 
