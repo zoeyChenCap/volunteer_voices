@@ -61,7 +61,7 @@ Users can browse listings, read experiences, and submit feedback based on real p
 
 The application is deployed and publicly accessible:
 
-**Live Site｜在线地址:** [https://http://volunteervoices.me/](https://http://volunteervoices.me)
+**Live Site｜在线地址:** [https://http://volunteervoices.me](https://http://volunteervoices.me/)
 
 ---
 
