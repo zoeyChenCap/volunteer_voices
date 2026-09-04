@@ -69,10 +69,10 @@ The application is deployed and publicly accessible:
 
 To run the project locally:
 
-bash
+```bash
 npm install
 npm run dev
-
+```
 
 Open `http://localhost:3001` in your browser.  
 在浏览器中打开 `http://localhost:3001`。
