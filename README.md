@@ -1,9 +1,17 @@
 # Volunteer Voices｜义工之声
 
-A bilingual community platform for sharing volunteer-work exchange experiences, helping people find trustworthy hostels/shops and avoid risks.  
-一个中英双语的义工换宿评价平台，帮助用户分享真实经历、找到靠谱店铺并降低踩坑风险。
+A Chinese community platform for sharing volunteer-work exchange experiences, helping people find trustworthy hostels/shops and avoid risks.  
+一个评价中国大陆的义工换宿评价平台，帮助用户分享真实经历、找到靠谱店铺并降低踩坑风险。
 
 ---
+
+## Project Background
+
+Having participated in three volunteer programs in mainland China, I experienced firsthand some of the challenges and inconsistencies that can arise in volunteer and work-exchange arrangements. In some cases, volunteers may be expected to take on substantial work without adequate consideration of whether the arrangement provides a fair and meaningful exchange.
+
+These experiences inspired me to create a platform where people can publicly share their volunteer and work-exchange experiences, helping others make more informed decisions before committing to an opportunity.
+
+The platform currently contains nearly 200 real user reviews, primarily based on experiences shared before December 2023. The information is provided for reference only and may not reflect the current conditions of a particular organization or opportunity.
 
 ## 🌟 Project Overview｜项目简介
 
@@ -80,9 +88,9 @@ This project is actively maintained and focused on improving data quality, moder
 
 - **Domain**: `volunteervoices.me`  
 - **Validity**: valid until **2027-03-21** (1 year)  
-- **Renewal**: remember to renew via **Alibaba Cloud (Aliyun)** before expiration
+- **Renewal**: need to renew via **Alibaba Cloud (Aliyun)** before expiration
 
-线上域名为 `volunteervoices.me`，有效期一年至 **2027-03-21**，到期请记得在 **阿里云** 续费。
+线上域名为 `volunteervoices.me`，有效期一年至 **2027-03-21**，到期需在 **阿里云** 续费。
 
 ---
 
