@@ -57,8 +57,19 @@ Users can browse listings, read experiences, and submit feedback based on real p
 
 ---
 
+## 🌐 Live Demo｜在线演示
+
+The application is deployed and publicly accessible:
+
+**Live Site｜在线地址:** [https://http://volunteervoices.me/](https://http://volunteervoices.me)
+
+---
+
 ## 🚀 Getting Started｜本地运行
-bash
+
+To run the project locally:
+
+```bash
 npm install
 npm run dev
 
@@ -66,7 +77,7 @@ npm run dev
 Open `http://localhost:3001` in your browser.  
 在浏览器中打开 `http://localhost:3001`。
 
-### Environment Variables｜环境变量
+### 🔐 Environment Variables｜环境变量
 
 Create `.env.local` and configure your Supabase keys:
 env
